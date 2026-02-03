@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع كايرا | Kayra Project</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kayra: {
+                            'dark-green': '#273b48',
+                            'light-orange': '#ec7f48',
+                            'beige': '#d6c6ad',
+                        },
+                    },
+                    fontFamily: {
+                        'mr-eaves': ['Poppins', 'sans-serif'], // Fallback for custom font
+                        'haboro': ['Georgia', 'serif'],
+                        'arabic': ['Almarai', 'IBM Plex Sans Arabic', 'sans-serif'],
+                        'sans': ['Almarai', 'IBM Plex Sans Arabic', 'Poppins', 'sans-serif'],
+                    },
+                    spacing: {
+                        'px': '1px',
+                        '0': '0',
+                        '1': '8px',
+                        '2': '16px',
+                        '3': '24px',
+                        '4': '32px',
+                        '5': '40px',
+                        '6': '48px',
+                    },
+                    maxWidth: {
+                        'content': '1200px',
+                    },
+                    transitionDuration: {
+                        'smooth': '200ms',
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Almarai', 'IBM Plex Sans Arabic', 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #273b48;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif; /* Simulating Mr Eaves */
+            font-weight: 700;
+        }
+
+        .slogan {
+            font-family: 'Georgia', serif;
+        }
+        
+        /* Custom Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-up {
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+        
+        /* Utility Classes */
+        .btn-primary {
+            @apply px-4 py-2 bg-[#ec7f48] text-white font-semibold rounded transition-all duration-200 hover:opacity-90;
+        }
+        
+        /* Hide Scrollbar */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Section Styles */
+        .section-default { background-color: white; }
+        .section-beige { background-color: #f7f4ee; } /* Approximation of beige */
+        .section-dark { background-color: #273b48; color: white; }
+    </style>
+</head>
+<body class="overflow-x-hidden w-full">
+
+    <!-- HERO SECTION -->
+    <div class="relative w-full min-h-screen overflow-hidden">
+        <!-- Video Background -->
+        <video autoPlay muted loop playsInline poster="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768305106/Final_Cover_Kayra_placeholder.jpg" class="absolute inset-0 w-full h-full object-cover">
+            <source src="https://res.cloudinary.com/dihtfbjdo/video/upload/v1768305106/Final_Cover_Kayra_vlixfl.mp4" type="video/mp4" />
+        </video>
+
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 w-full flex flex-col items-center justify-center min-h-[100dvh] py-20 px-6 md:px-8 text-white text-center">
+            <div class="w-full max-w-3xl">
+                <h1 class="text-3xl md:text-7xl font-bold mb-4 leading-tight animate-fade-up">
+                    مشروع كايرا: رفاهية السكن البوتيك في قلب أرناؤوط كوي
+                </h1>
+
+                <p class="text-xl md:text-2xl mb-8 leading-relaxed opacity-95 animate-fade-up" style="animation-delay: 100ms;">
+                    استمتع بحياة عصرية حصرية في مبنى يضم 9 شقق فقط، بموقع استراتيجي <span class="font-bold text-kayra-light-orange">على الشارع الرئيسي مباشرة</span>، مقابل السوق المغلق وبالقرب من مطار إسطنبول
+                </p>
+
+                <!-- Form Container -->
+                <div class="w-full max-w-md mx-auto bg-white bg-opacity-95 rounded-xl shadow-2xl p-6 mt-8 animate-fade-up text-gray-800" style="animation-delay: 300ms;">
+                    <h2 class="text-2xl font-bold text-kayra-dark-green mb-4 text-center">
+                        سجل اهتمامك الآن
+                    </h2>
+                    
+                    <form id="leadForm" class="space-y-4">
+                        <div>
+                            <input type="text" name="name" placeholder="الاسم الكامل" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-kayra-light-orange transition-all bg-white text-gray-900 placeholder-gray-500" dir="rtl" required>
+                        </div>
+                        <div>
+                            <input type="tel" name="phone" placeholder="رقم الهاتف" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-kayra-light-orange transition-all bg-white text-gray-900 placeholder-gray-500" dir="rtl" required>
+                        </div>
+                        <div>
+                            <textarea name="message" placeholder="رسالتك (اختياري)" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-kayra-light-orange transition-all bg-white text-gray-900 placeholder-gray-500 min-h-[80px]" dir="rtl"></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full py-3 text-lg bg-kayra-light-orange text-white font-semibold rounded hover:bg-opacity-90 transition-all">
+                            سجل اهتمامك الآن
+                        </button>
+                    </form>
+                    <div id="successMessage" class="hidden text-center p-2 bg-green-50 border border-green-200 rounded mt-4">
+                        <p class="text-green-800 font-semibold">شكرًا لك! تم تسجيل اهتمامك بنجاح.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-5 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+            <svg class="w-6 h-6 text-white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- ABOUT DEVELOPER SECTION -->
+    <section class="py-12 px-6 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl font-bold text-kayra-dark-green mb-4 text-center">عن المطور</h2>
+            <div class="text-center">
+                <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768375162/Untitled_design__1_-removebg-preview_obg5gb.png" alt="Topia Logo" class="h-16 mx-auto mb-6 object-contain">
+                <p class="text-xl text-kayra-dark-green leading-relaxed max-w-2xl mx-auto opacity-90">
+                    تتبنى شركة Topia رؤية تدمج بين أناقة الشرق وحداثة الغرب، لابتكار مجتمعات مستدامة تتجاوز معايير الجودة السائدة في القطاع العقاري.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVING SPACES SECTION -->
+    <section class="py-12 px-6 bg-white">
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-bold text-kayra-dark-green mb-3 text-center">المساحات وتصاميم الوحدات</h2>
+            <p class="text-lg text-kayra-dark-green leading-relaxed max-w-2xl mx-auto">
+                شقق مصممة بمواد من الدرجة الأولى وفق أعلى معايير مقاومة الزلازل والاستغلال الأمثل لكل متر مربع.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <!-- Unit Cards -->
+            <div class="grid md:grid-cols-2 gap-4 mb-5">
+                <!-- Unit 1 -->
+                <div class="bg-gradient-to-br from-[#d6c6ad] to-white rounded-lg p-4 border-2 border-kayra-light-orange">
+                    <h3 class="text-2xl font-bold text-kayra-dark-green mb-3 text-center">شقق 2+1</h3>
+                    <div class="text-center">
+                        <div class="mb-2">
+                            <span class="text-3xl font-bold text-kayra-light-orange">79.34</span>
+                            <span class="text-xl text-kayra-dark-green mx-1">-</span>
+                            <span class="text-3xl font-bold text-kayra-light-orange">93.77</span>
+                            <span class="text-lg text-kayra-dark-green ms-1">م²</span>
+                        </div>
+                        <p class="text-sm text-kayra-dark-green opacity-70">المساحة الإجمالية</p>
+                    </div>
+                </div>
+                <!-- Unit 2 -->
+                <div class="bg-gradient-to-br from-[#d6c6ad] to-white rounded-lg p-4 border-2 border-kayra-light-orange">
+                    <h3 class="text-2xl font-bold text-kayra-dark-green mb-3 text-center">شقق 3+1</h3>
+                    <div class="text-center">
+                        <div class="mb-2">
+                            <span class="text-3xl font-bold text-kayra-light-orange">116.91</span>
+                            <span class="text-xl text-kayra-dark-green mx-1">-</span>
+                            <span class="text-3xl font-bold text-kayra-light-orange">118.61</span>
+                            <span class="text-lg text-kayra-dark-green ms-1">م²</span>
+                        </div>
+                        <p class="text-sm text-kayra-dark-green opacity-70">المساحة الإجمالية (92-118م²)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="bg-kayra-dark-green rounded-lg p-6 text-white mt-8">
+                <h3 class="text-2xl font-bold mb-4 text-center">المواصفات الرئيسية</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-kayra-light-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>مواد من الدرجة الأولى</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-kayra-light-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>مقاومة زلازل عالية</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-kayra-light-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>استغلال أمثل لكل متر مربع</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-kayra-light-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>تصاميم حديثة وفخمة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOOR PLANS SECTION -->
+    <section class="py-12 px-6 bg-white">
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-bold text-kayra-dark-green mb-3 text-center">المخططات الطابقية</h2>
+            <p class="text-gray-600 mt-2">استكشف توزيع المساحات في شقق كايرا</p>
+        </div>
+
+        <div class="relative group max-w-5xl mx-auto">
+            <div class="flex overflow-x-auto gap-4 pb-6 snap-x snap-mandatory scrollbar-hide -mx-2 px-2 md:mx-0 md:px-0 justify-center" id="floorPlansContainer">
+                <!-- JS will populate this if needed, or we hardcode. Hardcoding for speed/simplicity as data is static. -->
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105 bg-white" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303599/kayra-plans-AR_2__pages-to-jpg-0001_ax7wfo.jpg', 'الطابق الأول')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303599/kayra-plans-AR_2__pages-to-jpg-0001_ax7wfo.jpg" alt="الطابق الأول" loading="lazy" class="w-full h-64 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-kayra-dark-green">الطابق الأول</h3>
+                    </div>
+                </div>
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105 bg-white" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303598/kayra-plans-AR_2__pages-to-jpg-0002_nvyge0.jpg', 'الطابق الثاني')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303598/kayra-plans-AR_2__pages-to-jpg-0002_nvyge0.jpg" alt="الطابق الثاني" loading="lazy" class="w-full h-64 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-kayra-dark-green">الطابق الثاني</h3>
+                    </div>
+                </div>
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105 bg-white" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303601/kayra-plans-AR_2__pages-to-jpg-0003_ktqmvo.jpg', 'الطابق الثالث')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303601/kayra-plans-AR_2__pages-to-jpg-0003_ktqmvo.jpg" alt="الطابق الثالث" loading="lazy" class="w-full h-64 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-kayra-dark-green">الطابق الثالث</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-sm text-gray-500 mt-2 md:hidden">
+                اسحب لليمين واليسار للمزيد
+            </div>
+        </div>
+    </section>
+
+    <!-- EXTERNAL GALLERY -->
+    <section class="py-12 px-6 bg-[#f7f4ee]">
+        <div class="mb-5 text-center">
+            <h2 class="text-4xl font-bold text-kayra-dark-green mb-3 text-center">التصاميم الخارجية</h2>
+        </div>
+        <div class="relative group max-w-6xl mx-auto">
+            <div class="flex overflow-x-auto gap-4 pb-6 snap-x snap-mandatory scrollbar-hide -mx-2 px-2 md:mx-0 md:px-0">
+                <!-- Hardcoded for simplicity based on images.ts -->
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303673/Kayra_Elevation_pages-to-jpg-0001_mxid7y.jpg', 'Elevation 1')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303673/Kayra_Elevation_pages-to-jpg-0001_mxid7y.jpg" alt="Elevation 1" loading="lazy" class="w-full h-64 object-cover">
+                </div>
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303670/Kayra_Elevation_pages-to-jpg-0002_vbnl4s.jpg', 'Elevation 2')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303670/Kayra_Elevation_pages-to-jpg-0002_vbnl4s.jpg" alt="Elevation 2" loading="lazy" class="w-full h-64 object-cover">
+                </div>
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303669/Kayra_Elevation_pages-to-jpg-0003_is3dww.jpg', 'Elevation 3')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303669/Kayra_Elevation_pages-to-jpg-0003_is3dww.jpg" alt="Elevation 3" loading="lazy" class="w-full h-64 object-cover">
+                </div>
+                 <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303667/Kayra_Elevation_pages-to-jpg-0005_piflge.jpg', 'Elevation 5')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303667/Kayra_Elevation_pages-to-jpg-0005_piflge.jpg" alt="Elevation 5" loading="lazy" class="w-full h-64 object-cover">
+                </div>
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303665/Kayra_Elevation_pages-to-jpg-0004_kx8gwn.jpg', 'Elevation 4')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303665/Kayra_Elevation_pages-to-jpg-0004_kx8gwn.jpg" alt="Elevation 4" loading="lazy" class="w-full h-64 object-cover">
+                </div>
+            </div>
+            <div class="text-center text-sm text-gray-500 mt-2 md:hidden">اسحب لليمين واليسار للمزيد</div>
+        </div>
+    </section>
+
+    <!-- INTERNAL GALLERY -->
+    <section class="py-12 px-6 bg-[#f7f4ee]">
+        <div class="mb-5 text-center">
+            <h2 class="text-4xl font-bold text-kayra-dark-green mb-3 text-center">صور الوحدات والتصاميم الداخلية</h2>
+        </div>
+        <div class="relative group max-w-6xl mx-auto">
+            <div class="flex overflow-x-auto gap-4 pb-6 snap-x snap-mandatory scrollbar-hide -mx-2 px-2 md:mx-0 md:px-0">
+               <!-- Subset of Internal Images for brevity/performance -->
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303723/Apartment_Renders-02_b7uzey.jpg', 'Interior 1')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303723/Apartment_Renders-02_b7uzey.jpg" alt="Interior 1" loading="lazy" class="w-full h-64 object-cover">
+                </div>
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303721/Apartment_Renders-12_s3fido.jpg', 'Interior 2')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303721/Apartment_Renders-12_s3fido.jpg" alt="Interior 2" loading="lazy" class="w-full h-64 object-cover">
+                </div>
+                <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303719/Apartment_Renders-15_itvx0p.jpg', 'Interior 3')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303719/Apartment_Renders-15_itvx0p.jpg" alt="Interior 3" loading="lazy" class="w-full h-64 object-cover">
+                </div>
+                 <div class="flex-shrink-0 w-80 md:w-96 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer transform transition-transform duration-300 hover:scale-105" onclick="openLightbox('https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303715/Apartment_Renders-11_dyyrb2.jpg', 'Interior 4')">
+                    <img src="https://res.cloudinary.com/dihtfbjdo/image/upload/v1768303715/Apartment_Renders-11_dyyrb2.jpg" alt="Interior 4" loading="lazy" class="w-full h-64 object-cover">
+                </div>
+            </div>
+            <div class="text-center text-sm text-gray-500 mt-2 md:hidden">اسحب لليمين واليسار للمزيد</div>
+        </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section class="py-12 px-6 bg-white">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-4xl font-bold text-kayra-dark-green mb-4 text-center">تصفح الكتالوج</h2>
+            <p class="text-lg text-kayra-dark-green mb-5 leading-relaxed">
+                اطلع على التفاصيل الكاملة للمشروع، التصاميم، والمرافق من خلال كتالوجنا الرقمي الشامل
+            </p>
+
+            <div class="flex justify-center gap-4">
+                <a href="https://res.cloudinary.com/dihtfbjdo/raw/upload/v1768305106/Kayra_Catalog.pdf" target="_blank" class="flex items-center justify-center gap-3 p-4 bg-kayra-dark-green text-white rounded-lg hover:bg-opacity-90 transition-all cursor-pointer group no-underline">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span class="text-lg font-semibold">تحميل PDF</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <section class="py-12 px-6 bg-[#273b48] text-white">
+        <div class="text-center">
+            <h3 class="text-2xl font-bold mb-2">مشروع كايرا</h3>
+            <p class="mb-6 opacity-90">رفاهية السكن البوتيك في قلب أرناؤوط كوي</p>
+            <div class="border-t border-white border-opacity-20 pt-3 text-sm opacity-75">
+                <p>جميع الحقوق محفوظة © <span id="year">2026</span> مشروع كايرا. All rights reserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black bg-opacity-95 hidden items-center justify-center p-4">
+        <button class="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors" onclick="closeLightbox()">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <img id="lightboxImage" src="" alt="Full view" class="max-w-full max-h-[90vh] object-contain">
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Update Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+
+        function openLightbox(url, alt) {
+            lightboxImage.src = url;
+            lightboxImage.alt = alt || '';
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close lightbox on clicking outside image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Form Submission Logic
+        const form = document.getElementById('leadForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Basic Validation
+            const formData = new FormData(form);
+            const name = formData.get('name');
+            const phone = formData.get('phone');
+            
+            if (!name || !phone) return;
+
+            // Loading State
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جاري الإرسال...';
+            
+            // Prepare Data
+            const formBody = new URLSearchParams();
+            formBody.append('full_name', name);
+            formBody.append('phone', phone);
+            formBody.append('message', formData.get('message') || '');
+            formBody.append('page_title', document.title);
+            formBody.append('page_url', window.location.href);
+
+            try {
+                await fetch(
+                    'https://script.google.com/macros/s/AKfycbwy1Qr51oW8PiDStMsYiJmiTvYyjzhPf6YHuLo4h3HKDDyVjv046AIRO3-n6i6TlDs/exec',
+                    {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formBody.toString(),
+                    }
+                );
+
+                // Success
+                form.reset();
+                successMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 3000);
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('حدث خطأ في الإرسال. يرجى المحاولة مجددًا.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'سجل اهتمامك الآن';
+            }
+        });
+    </script>
+</body>
+</html>
